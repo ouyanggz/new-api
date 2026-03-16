@@ -2017,6 +2017,7 @@
     "渠道的模型测试": "Channel Model Test",
     "渠道的高级配置选项": "Advanced channel configuration options",
     "渠道管理": "Channel Management",
+    "流控规则": "Rate Limit Rules",
     "渠道额外设置": "Channel extra settings",
     "源地址": "Source address",
     "满足任一条件（OR）": "",

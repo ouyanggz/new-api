@@ -33,6 +33,8 @@ import { Nav, Divider, Button } from '@douyinfe/semi-ui';
 const routerMap = {
   home: '/',
   channel: '/console/channel',
+  'routing-rule': '/console/routing-rule',
+  'token-consumption-limit': '/console/token-consumption-limit',
   token: '/console/token',
   redemption: '/console/redemption',
   topup: '/console/topup',
@@ -151,6 +153,18 @@ const SiderBar = ({ onNavigate = () => {} }) => {
         text: t('渠道管理'),
         itemKey: 'channel',
         to: '/channel',
+        className: isAdmin() ? '' : 'tableHiddle',
+      },
+      {
+        text: t('路由规则'),
+        itemKey: 'routing-rule',
+        to: '/routing-rule',
+        className: isAdmin() ? '' : 'tableHiddle',
+      },
+      {
+        text: t('流控规则'),
+        itemKey: 'token-consumption-limit',
+        to: '/token-consumption-limit',
         className: isAdmin() ? '' : 'tableHiddle',
       },
       {

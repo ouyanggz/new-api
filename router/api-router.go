@@ -369,5 +369,38 @@ func SetApiRouter(router *gin.Engine) {
 			deploymentsRoute.POST("/:id/extend", controller.ExtendDeployment)
 			deploymentsRoute.DELETE("/:id", controller.DeleteDeployment)
 		}
+
+		// Routing Rules (model routing system)
+		routingRulesRoute := apiRouter.Group("/routing-rules")
+		routingRulesRoute.Use(middleware.AdminAuth())
+		{
+			routingRulesRoute.GET("/", controller.GetAllRoutingRules)
+			routingRulesRoute.GET("/search", controller.SearchRoutingRules)
+			routingRulesRoute.GET("/:id", controller.GetRoutingRule)
+			routingRulesRoute.POST("/", controller.CreateRoutingRule)
+			routingRulesRoute.PUT("/", controller.UpdateRoutingRule)
+			routingRulesRoute.DELETE("/:id", controller.DeleteRoutingRule)
+			routingRulesRoute.POST("/refresh-cache", controller.RefreshRoutingRulesCache)
+		}
+
+		// Token Consumption Limits (rate limiting system)
+		tokenConsumptionLimitsRoute := apiRouter.Group("/token-consumption-limits")
+		tokenConsumptionLimitsRoute.Use(middleware.AdminAuth())
+		{
+			tokenConsumptionLimitsRoute.GET("/", controller.GetAllTokenConsumptionLimits)
+			tokenConsumptionLimitsRoute.GET("/search", controller.SearchTokenConsumptionLimits)
+			tokenConsumptionLimitsRoute.GET("/:id", controller.GetTokenConsumptionLimit)
+			tokenConsumptionLimitsRoute.POST("/", controller.CreateTokenConsumptionLimit)
+			tokenConsumptionLimitsRoute.PUT("/", controller.UpdateTokenConsumptionLimit)
+			tokenConsumptionLimitsRoute.DELETE("/:id", controller.DeleteTokenConsumptionLimit)
+			tokenConsumptionLimitsRoute.POST("/refresh-cache", controller.RefreshTokenConsumptionLimitsCache)
+		}
+
+		// Token Consumption Stats (statistics endpoint)
+		tokenConsumptionStatsRoute := apiRouter.Group("/token-consumption-stats")
+		tokenConsumptionStatsRoute.Use(middleware.AdminAuth())
+		{
+			tokenConsumptionStatsRoute.GET("/", controller.GetTokenConsumptionStats)
+		}
 	}
 }

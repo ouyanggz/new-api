@@ -312,5 +312,23 @@ func InitResources() error {
 		// Don't return error, custom OAuth is not critical
 	}
 
+	// Initialize routing rules cache
+	err = service.InitRoutingRulesCache()
+	if err != nil {
+		common.SysError("failed to initialize routing rules cache: " + err.Error())
+		// Don't return error, routing rules are not critical
+	} else {
+		common.SysLog("routing rules cache initialized")
+	}
+
+	// Initialize token consumption limits cache
+	err = service.InitTokenConsumptionLimitsCache()
+	if err != nil {
+		common.SysError("failed to initialize token consumption limits cache: " + err.Error())
+		// Don't return error, token consumption limits are not critical
+	} else {
+		common.SysLog("token consumption limits cache initialized")
+	}
+
 	return nil
 }
